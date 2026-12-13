@@ -2,32 +2,31 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 <!-- Copyright 2026 Peter Shiller -->
 
-This page is the door to the process-tree-guard wiki. The guard runs one command under a finite deadline. The guard ends the whole process tree at the deadline.
+This page answers what the guard is and where each answer stands in the wiki. The guard runs one command under a finite deadline and ends the whole process tree at the deadline.
 
 ## Contents
 
 - [What the guard is](#what-the-guard-is)
 - [Who the guard is for](#who-the-guard-is-for)
 - [A first run in one line](#a-first-run-in-one-line)
-- [Backend tiers](#backend-tiers)
 - [Map of the wiki](#map-of-the-wiki)
-- [Repository files](#repository-files)
 - [Sponsors](#sponsors)
-- [Link colors](#link-colors)
 
 ## What the guard is
 
 The guard is a universal process-tree guard. A process tree is a process and every process that starts from it. The guard holds one run inside one job object on the proven backend. The job object ends every process in the tree when the job closes.
 
-The guard is a library and four programs. The current version is 0.5.0. The guard has no third-party dependencies. The license is the Apache License, Version 2.0.
+The guard is a library and four role programs: full, deadline, gate and contain. The short name `ptg` is the full program under a shorter file name. The current version is 1.0.0. The guard has no third-party dependencies. The license is the Apache License, Version 2.0.
+
+The command forms, the exit codes, the notices, the environment variables, the program names and the install layout are fixed for all 1.x releases. [Fixed for 1.x](Command-Reference#fixed-for-1x) lists them.
 
 [↑ Back to Contents](#contents)
 
 ## Who the guard is for
 
-Use the guard when a command can outlive its purpose. A test run can hang. A server can stay in the background. A child process can stay after its owner ends.
+Use the guard when a command can outlive its purpose. A test run can hang. A server can stay in the background. A child process can stay after its owner ends. A plain timeout ends only the process that it started, and the children keep running. The result is a hung agent session, a stuck Continuous Integration (CI) runner, a locked file or a port that stays busy.
 
-An artificial intelligence (AI) coding agent starts many such commands. A Continuous Integration (CI) job starts many such commands. The guard gives each command a deadline that ends the whole tree.
+An artificial intelligence (AI) coding agent starts many such commands. A CI job starts many such commands. The guard gives each command a deadline that ends the whole tree.
 
 Start with [Getting Started](Getting-Started) for a first run. Start with [Hook Integrations](Hook-Integrations) to wire a host.
 
@@ -35,74 +34,49 @@ Start with [Getting Started](Getting-Started) for a first run. Start with [Hook 
 
 ## A first run in one line
 
-```
+```powershell
 process-tree-guard --timeout 60 -- my-command arg1 arg2
 ```
 
-The command runs for at most 60 seconds. Exit code 124 means the deadline ended the tree. Exit code 125 means a guard error, or the owner exited first. Any other code is the code of the command. [Command Reference](Command-Reference) lists every form.
-
-[↑ Back to Contents](#contents)
-
-## Backend tiers
-
-One word, tier, names the evidence level of a claim. This table states every backend tier in one place.
-
-| Backend | Tier |
-|---|---|
-| Windows | Proven backend. The guard builds and runs on Windows. Execution evidence for the final version comes from the release test run. |
-| Linux | Theory. No Linux backend exists. A build for a Linux target is refused. The test harness logic has Linux proof. That proof is not backend proof. |
-| macOS | Theory. No macOS backend exists. A build for a macOS target is refused. No Mac execution path exists today. |
-
-[Platform Support](Platform-Support) owns the full tier discipline.
+The command runs for at most 60 seconds. Exit code 124 means the deadline ended the tree. Exit code 125 means a guard error, or the owner exited first. Any other code is the code of the command. The [Command Reference](Command-Reference) lists every form.
 
 [↑ Back to Contents](#contents)
 
 ## Map of the wiki
 
-| Group | Page | What the page answers |
+The sidebar lists the same pages. Its group Repository lists the files that stand outside the wiki.
+
+| Group | Page | What it answers |
 |---|---|---|
-| Use | [Getting Started](Getting-Started) | How do I get, verify and run the guard? |
-| Use | [Programs and Roles](Programs-and-Roles) | Which of the four programs do I install? |
-| Use | [Command Reference](Command-Reference) | What does every form, option and exit code mean? |
-| Use | [Extendable Runs](Extendable-Runs) | How does work outlive one deadline under a cap? |
-| Use | [Hook Integrations](Hook-Integrations) | How do I wire an agent host to the guard? |
-| Use | [Policy File and Layout](Policy-File-and-Layout) | Where do the programs and the policy file stand? |
-| Understand | [Guarantees and Limits](Guarantees-and-Limits) | What does the guard promise, and what does it not? |
-| Understand | [Security Model](Security-Model) | What does the guard harden, and how do I report a defect? |
-| Understand | [Platform Support](Platform-Support) | Which platform has which evidence tier? |
-| Understand | [Architecture](Architecture) | What is the shape of the source tree? |
-| Understand | [Dependency Graph](Dependency-Graph) | Which module uses which module? |
-| Understand | [The Seam Criterion](The-Seam-Criterion) | Which files reach the platform, and why? |
-| Understand | [Decision Records](Decision-Records) | Why is each design choice the way it is? |
-| Understand | [Glossary](Glossary) | What does each term mean? |
-| Prove | [Testing and Benchmark](Testing-and-Benchmark) | How do I run the suite and read a result? |
-| Prove | [Measurement](Measurement) | What does each path cost, in counted calls? |
-| Build | [Building From Source](Building-From-Source) | How do I build and check the programs? |
-
-[↑ Back to Contents](#contents)
-
-## Repository files
-
-These files stand in the repository, outside the wiki:
-
-- [README.md](https://github.com/WikdSolvemProbler/process-tree-guard/blob/main/README.md): the front page of the project.
-- [SECURITY.md](https://github.com/WikdSolvemProbler/process-tree-guard/blob/main/SECURITY.md): the full security policy and the private report route.
-- [POLICY.md](https://github.com/WikdSolvemProbler/process-tree-guard/blob/main/POLICY.md): the policy file that the programs install and print.
-- [CONTRIBUTING.md](https://github.com/WikdSolvemProbler/process-tree-guard/blob/main/CONTRIBUTING.md): how to contribute.
-- [CHANGELOG.md](https://github.com/WikdSolvemProbler/process-tree-guard/blob/main/CHANGELOG.md): the record of each version.
-- [MEASUREMENT.md](https://github.com/WikdSolvemProbler/process-tree-guard/blob/main/MEASUREMENT.md): the full measurement record.
-- [integrations/](https://github.com/WikdSolvemProbler/process-tree-guard/blob/main/integrations/README.md): one wiring example per hook vendor.
+| Use | [Getting Started](Getting-Started) | Install, verify, run and remove the guard. |
+| Use | [Programs and Roles](Programs-and-Roles) | Choose a program. |
+| Use | [Command Reference](Command-Reference) | Forms, options, exit codes, notices, variables, and what is fixed for 1.x. |
+| Use | [Extendable Runs](Extendable-Runs) | Work that outlives one deadline under a cap. |
+| Use | [Extension Log and Holds](Extension-Log-and-Holds) | The log, the hold and rate limits, and when the log is evidence. |
+| Use | [Approval Above the Cap](Approval-Above-the-Cap) | Approval, refusal and record of a cap over six hours. |
+| Use | [Hook Integrations](Hook-Integrations) | Wire an agent host; what each vendor does. |
+| Use | [Policy File and Layout](Policy-File-and-Layout) | Where the programs and the policy file stand. |
+| Use | [Linux Components](Linux-Components) | The two opt-in Linux components. |
+| Understand | [Guarantees and Limits](Guarantees-and-Limits) | What the guard promises, what not, and what is supported. |
+| Understand | [Security Model](Security-Model) | Report scope, known behaviour, stored data. |
+| Understand | [Platform Support](Platform-Support) | The evidence tier of each target. |
+| Understand | [Architecture](Architecture) | The shape of the source tree. |
+| Understand | [Source Tree](Source-Tree) | What each folder and file under `src/` holds. |
+| Understand | [Dependency Graph](Dependency-Graph) | Which module uses which module. |
+| Understand | [The Seam Criterion](The-Seam-Criterion) | Which files reach the platform, and why. |
+| Understand | [Decision Records](Decision-Records) | Why each design choice is as it is. |
+| Understand | [Glossary](Glossary) | What each term means. |
+| Prove | [Testing](Testing) | The suites, how to run them, what they cover. |
+| Prove | [Manual Prompt Check](Manual-Prompt-Check) | The prompt behaviour a person checks before a release. |
+| Prove | [Benchmark](Benchmark) | How to run and read the release benchmark; what 1.0.0 measured. |
+| Prove | [Measurement](Measurement) | The cost of each path in counted calls. |
+| Build | [Building From Source](Building-From-Source) | Build and check the programs. |
+| Build | [Contributing and Release](Contributing-and-Release) | The rules for a change, what continuous integration runs, how a release is made. |
 
 [↑ Back to Contents](#contents)
 
 ## Sponsors
 
 process-tree-guard was built at the Meta Global AI Developer Hackathon, sponsored by [Cerebral Valley](https://cerebralvalley.ai), [Meta](https://www.meta.com), [Baseten](https://www.baseten.co), [Fireworks AI](https://fireworks.ai) and [Modal](https://modal.com). We thank them for their support.
-
-[↑ Back to Contents](#contents)
-
-## Link colors
-
-Internal links go to a section on the same page. External links go to a different page or file. The convention states internal links in red and external links in blue. The rule is `a[href^="#"] { color: #C0392B; }` for internal links. The rule is `a:not([href^="#"]) { color: #1A5276; }` for external links. GitHub removes inline styles on its pages. The convention therefore does not apply on github.com today. The set states the convention honestly and does not fake it.
 
 [↑ Back to Contents](#contents)
